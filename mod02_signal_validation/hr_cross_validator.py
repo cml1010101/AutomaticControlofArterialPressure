@@ -1,4 +1,4 @@
-def validate_hr(ecg_hr: float, ppg_hr: float, spo2_hr: float, params: dict) -> bool:
+def validate_hr(ecg_hr: float, ppg_hr: float, spo2_hr: float, params: dict) -> int:
     """
     Validate heart rate (HR) values from ECG, PPG, and SpO2 sensors.
 
@@ -9,14 +9,15 @@ def validate_hr(ecg_hr: float, ppg_hr: float, spo2_hr: float, params: dict) -> b
         params (dict): Dictionary containing validation parameters.
 
     Returns:
-        bool: True if the HR values are valid, False otherwise.
+        int: a score representing the error in heart rate measurements
     """
     if 'hr_tolerance' not in params:
         raise ValueError("Missing 'hr_tolerance' in validation parameters.")
+    score = 0
     if abs(ecg_hr - ppg_hr) > params['hr_tolerance']:
-        return False
+        score += 1
     if abs(ecg_hr - spo2_hr) > params['hr_tolerance']:
-        return False
+        score += 1
     if abs(ppg_hr - spo2_hr) > params['hr_tolerance']:
-        return False
-    return True
+        score += 1
+    return score
